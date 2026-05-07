@@ -1,0 +1,992 @@
+﻿<!DOCTYPE html>
+<html>
+    <head>
+        <title>my journey</title>
+        <style>
+            .container.dark-mode {
+                animation: goldPulse 3s infinite ease-in-out;
+                background-color: rgba(0, 0, 0, 0.6);
+                backdrop-filter: blur(15px);
+                color: goldenrod;
+                box-shadow: 0 0 35px 12px rgba(255, 215, 0, 0.4);
+                border: 1px solid rgba(255, 215, 0, 0.3);
+            }
+            .dark-mode h1 {
+                color: #ffeb3b;
+            }
+            .dark-mode input {
+                background-color: rgba(255, 235, 59, 0.08);
+                color: #fffde7;
+                border: 1px solid rgba(255, 235, 59, 0.8);
+                box-shadow: 0 0 18px 3px rgba(255, 235, 59, 0.25);
+            }
+            .dark-mode #magic-Button {
+                background-color: rgba(255, 235, 59, 0.16);
+                color: #1a1a1a;
+                border: 1px solid rgba(255, 235, 59, 0.9);
+                box-shadow: 0 10px 20px rgba(255, 235, 59, 0.22);
+            }
+             .dark-mode #magic-Button:hover {
+                background-color: rgba(255, 235, 59, 0.26);
+            }
+            .dark-mode #reset-Button {
+                background-color: rgba(255, 235, 59, 0.14);
+                color: #1a1a1a;
+                border: 1px solid rgba(255, 235, 59, 0.9);
+                box-shadow: 0 10px 20px rgba(255, 235, 59, 0.18);
+            }
+             .dark-mode #reset-Button:hover {
+                background-color: rgba(255, 235, 59, 0.24);
+            }
+            body {
+                position: relative;
+                background-color: #B0E0E6;
+                font-family: 'Arial', sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                transition: background-color 0.9s ease;
+              --light-opa: 1;
+            }
+            body::before,
+            body::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                transition: transform 0.9s ease, opacity 0.9s ease, clip-path 0.9s ease;
+                z-index: -1;
+            }
+            body::before {
+                background: radial-gradient(circle at 50% 0%, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.95) 18%, rgba(0, 0, 0, 0.8) 35%, rgba(0, 0, 0, 0.4) 60%, transparent 82%);
+                transform-origin: top;
+                transform: translateY(-120%) scaleY(0.24);
+                opacity: 0;
+                clip-path: ellipse(70% 40% at 50% -15%);
+                filter: blur(1px);
+            }
+            body::after {
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.15) 35%, transparent 72%);
+                transform-origin: left;
+                transform: scaleX(var(--light-sweep));
+                opacity: var(--light-opa);
+                z-index: -3;
+                filter: blur(0.5px);
+            }
+            .drip-blobs {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: -2;
+                opacity: 0;
+                transition: opacity 0.9s ease;
+            }
+            .drip-blobs::before,
+            .drip-blobs::after {
+                content: "";
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.08);
+                filter: blur(10px);
+                opacity: 0.4;
+            }
+            .drip-blobs::before {
+                width: 260px;
+                height: 260px;
+                left: 10%;
+                top: 22%;
+            }
+            .drip-blobs::after {
+                width: 190px;
+                height: 190px;
+                right: 16%;
+                top: 16%;
+            }
+            .drip-blobs .blob {
+                position: absolute;
+                width: 140px;
+                height: 140px;
+                background: rgba(255, 255, 255, 0.06);
+                border-radius: 50%;
+                filter: blur(12px);
+                opacity: 0.4;
+            }
+            .drip-blobs .blob:nth-child(1) { left: 14%; top: 34%; width: 160px; height: 160px; }
+            .drip-blobs .blob:nth-child(2) { left: 32%; top: 16%; width: 120px; height: 120px; }
+            .drip-blobs .blob:nth-child(3) { right: 20%; top: 42%; width: 110px; height: 110px; }
+            .drip-blobs .blob:nth-child(4) { right: 8%; top: 56%; width: 100px; height: 100px; }
+            body.dark-mode .drip-blobs {
+                opacity: 1;
+            }
+            body.dark-mode .background-circles {
+                display: block;
+            }
+            body.dark-mode::before {
+                transform: translateY(0) scaleY(1);
+                opacity: 1;
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            .background-circles {
+                position: fixed;
+                inset: 0;
+                overflow: hidden;
+                pointer-events: none;
+                z-index: -3;
+                background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 28%),
+                            radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.08), transparent 20%);
+                display: none;
+            }
+            .background-circles .circle {
+                position: absolute;
+                border-radius: 50%;
+                opacity: 0.22;
+                filter: blur(1px);
+                animation: float 18s ease-in-out infinite;
+            }
+            .background-circles .circle:nth-child(1) {
+                width: 160px;
+                height: 160px;
+                background: rgba(255, 235, 59, 0.18);
+                left: 12%;
+                top: 15%;
+                animation-duration: 20s;
+            }
+            .background-circles .circle:nth-child(2) {
+                width: 220px;
+                height: 220px;
+                background: rgba(255, 255, 255, 0.14);
+                left: 75%;
+                top: 10%;
+                animation-duration: 24s;
+            }
+            .background-circles .circle:nth-child(3) {
+                width: 120px;
+                height: 120px;
+                background: rgba(0, 123, 255, 0.16);
+                left: 30%;
+                top: 65%;
+                animation-duration: 22s;
+            }
+            .background-circles .circle:nth-child(4) {
+                width: 90px;
+                height: 90px;
+                background: rgba(255, 255, 255, 0.12);
+                left: 80%;
+                top: 55%;
+                animation-duration: 18s;
+            }
+            .background-circles .circle:nth-child(5) {
+                width: 140px;
+                height: 140px;
+                background: rgba(255, 215, 0, 0.12);
+                left: 50%;
+                top: 82%;
+                animation-duration: 26s;
+            }
+            .background-circles .circle:nth-child(6) {
+                width: 100px;
+                height: 100px;
+                background: rgba(255, 255, 255, 0.1);
+                left: 5%;
+                top: 78%;
+                animation-duration: 21s;
+            }
+            .morph-shape {
+                position: fixed;
+                right: -14vw;
+                top: 6vh;
+                width: 72vw;
+                height: 72vw;
+                max-width: 740px;
+                max-height: 740px;
+                border-radius: 100% 100% 0 0;
+                background: radial-gradient(circle at 30% 35%, rgba(255, 235, 59, 0.16), transparent 32%),
+                            linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 255, 255, 0.03));
+                transform: rotate(21deg);
+                filter: blur(1px);
+                pointer-events: none;
+                overflow: hidden;
+                z-index: -4;
+                animation: morph 14s ease-in-out infinite;
+            }
+            .morph-shape span {
+                position: absolute;
+                font-size: 3rem;
+                font-weight: 700;
+                color: rgba(255, 255, 255, 0.24);
+                letter-spacing: 0.15em;
+                text-shadow: 0 0 12px rgba(255, 255, 255, 0.12);
+                user-select: none;
+            }
+            .morph-shape span:nth-child(1) { left: 18%; top: 24%; }
+            .morph-shape span:nth-child(2) { left: 40%; top: 10%; transform: rotate(-14deg); }
+            .morph-shape span:nth-child(3) { left: 58%; top: 36%; font-size: 2.7rem; }
+            .morph-shape span:nth-child(4) { left: 25%; top: 58%; font-size: 2.2rem; }
+            .morph-shape span:nth-child(5) { left: 68%; top: 62%; transform: rotate(18deg); }
+            .morph-shape span:nth-child(6) { left: 44%; top: 74%; font-size: 2.4rem; }
+            @keyframes float {
+                0%, 100% { transform: translateY(0) translateX(0); }
+                50% { transform: translateY(-24px) translateX(12px); }
+            }
+            @keyframes morph {
+                0%, 100% { border-radius: 100% 100% 0 0; transform: rotate(21deg) translateY(0); }
+                50% { border-radius: 100% 90% 10% 0; transform: rotate(24deg) translateY(-20px); }
+            }
+            .container {
+                background-color: rgba(255, 255, 255, 0.2);
+                /* for the frosted glass effect */
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                padding: 32px 30px 36px;
+                border-radius: 26px;
+                border: 1px solid rgba(255, 255, 255, 0.4);
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+                text-align: center;
+                width: min(100%, 420px);
+                transition: background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+            }
+            .category-tabs {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                margin-bottom: 22px;
+            }
+            .category-tab {
+                background: rgba(255, 255, 255, 0.18);
+                color: #fff;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 999px;
+                padding: 10px 18px;
+                font-size: 0.88rem;
+                cursor: pointer;
+                transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+            }
+            .category-tab.active {
+                background: rgba(255, 235, 59, 0.24);
+                color: #111;
+                border-color: rgba(255, 215, 0, 0.7);
+                transform: translateY(-2px);
+            }
+            .stats-grid {
+                display: none;
+            }
+            .stats-grid.active {
+                display: grid;
+            }
+            .stat-card {
+                background: rgba(255, 255, 255, 0.16);
+                padding: 18px;
+                border-radius: 18px;
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                box-shadow: 0 14px 24px rgba(0, 0, 0, 0.08);
+                text-align: left;
+                transition: transform 0.25s ease, background 0.3s ease;
+            }
+            .stat-card:hover {
+                transform: translateY(-2px);
+            }
+            .stat-label {
+                font-size: 0.78rem;
+                text-transform: uppercase;
+                letter-spacing: 0.16em;
+                color: rgba(255, 255, 255, 0.75);
+                margin-bottom: 10px;
+            }
+            .stat-value {
+                font-size: 1.55rem;
+                font-weight: 700;
+                color: #ffffff;
+            }
+            .calculator-pane {
+                display: none;
+            }
+            .calculator-pane.active {
+                display: block;
+            }
+            .calculator-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .calculator-row.full-width {
+                grid-template-columns: 1fr;
+            }
+            .calculator-actions {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                width: 100%;
+            }
+            .info-section {
+                display: none;
+                text-align: left;
+                margin-top: 18px;
+            }
+            .info-section.active {
+                display: block;
+            }
+            .info-section h2 {
+                margin-bottom: 10px;
+                font-size: 1.05rem;
+                color: #fdf9f4;
+            }
+            .info-section p {
+                line-height: 1.65;
+                color: rgba(255, 255, 255, 0.8);
+                margin-bottom: 12px;
+            }
+            .results-history {
+                margin-top: 22px;
+                text-align: left;
+            }
+            .results-history h2 {
+                font-size: 1rem;
+                margin-bottom: 12px;
+                color: #fdf9f4;
+            }
+            .results-history ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: grid;
+                gap: 10px;
+            }
+            .results-history li {
+                background: rgba(255, 255, 255, 0.14);
+                padding: 14px;
+                border-radius: 14px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                color: #ffffff;
+                font-size: 0.94rem;
+            }
+            .category-note {
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.7);
+            }
+            .dark-mode #calculate-tax {
+                background-color: rgba(255, 235, 59, 0.16);
+                color: #1a1a1a;
+                border: 1px solid rgba(255, 235, 59, 0.9);
+                box-shadow: 0 10px 20px rgba(255, 235, 59, 0.22);
+            }
+            .dark-mode #calculate-tax:hover {
+                background-color: rgba(255, 235, 59, 0.26);
+            }
+            .dark-mode #reset-tax {
+                background-color: rgba(255, 235, 59, 0.14);
+                color: #1a1a1a;
+                border: 1px solid rgba(255, 235, 59, 0.9);
+                box-shadow: 0 10px 20px rgba(255, 235, 59, 0.18);
+            }
+            .dark-mode #reset-tax:hover {
+                background-color: rgba(255, 235, 59, 0.24);
+            }
+            .dark-mode #calculate-savings {
+                background-color: rgba(255, 235, 59, 0.16);
+                color: #1a1a1a;
+                border: 1px solid rgba(255, 235, 59, 0.9);
+                box-shadow: 0 10px 20px rgba(255, 235, 59, 0.22);
+            }
+            .dark-mode #calculate-savings:hover {
+                background-color: rgba(255, 235, 59, 0.26);
+            }
+            .dark-mode #reset-savings {
+                background-color: rgba(255, 235, 59, 0.14);
+                color: #1a1a1a;
+                border: 1px solid rgba(255, 235, 59, 0.9);
+                box-shadow: 0 10px 20px rgba(255, 235, 59, 0.18);
+            }
+            .dark-mode #reset-savings:hover {
+                background-color: rgba(255, 235, 59, 0.24);
+            }
+            .dark-mode .stat-card {
+                background: rgba(255, 255, 255, 0.08);
+                border-color: rgba(255, 255, 255, 0.12);
+            }
+            h1 {
+                margin-bottom: 25px;
+                color: #2a2a3e;
+                font-size: 22px;
+                transition: color 0.5s ease;
+            }
+            #magic-Button {
+                padding: 15px 30px;
+                font-size: 18px;
+                cursor: pointer;
+                background-color: rgba(255, 255, 255, 0.26);
+                color: #0077BE;
+                border: 1px solid rgba(255, 255, 255, 0.4);
+                border-radius: 10px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+                transition: background-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
+            }
+            #magic-Button:hover {
+                background-color: rgba(255, 255, 255, 0.35);
+                transform: translateY(1px);
+            }
+            #message {
+                margin-bottom: 20px;
+                font-size: 24px;
+                color: #2a2a3e;
+                opacity: 1;
+                transform: translateY(0);
+                transition: opacity 0.4s ease, transform 0.4s ease, color 0.4s ease;
+            }
+            input {
+                display: block;
+                width: 100%;
+                padding: 10px;
+                margin: 15px 0;
+                border: 1px solid #ccc;
+                border-radius: 10px;
+                font-size: 16px;
+                background-color: rgba(255, 255, 255, 0.5);
+                transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+            }
+            #reset-Button {
+                padding: 10px 20px;
+                font-size: 16px;
+                cursor: pointer;
+                background-color: rgba(255, 255, 255, 0.22);
+                color: #0077BE;
+                border: 1px solid rgba(255, 255, 255, 0.35);
+                border-radius: 10px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transition: background-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
+            }
+            #reset-Button:hover {
+                transform: translateY(1px);
+                background-color: rgba(255, 255, 255, 0.32);
+            }
+            #calculate-tax {
+                padding: 15px 30px;
+                font-size: 18px;
+                cursor: pointer;
+                background-color: rgba(255, 255, 255, 0.26);
+                color: #0077BE;
+                border: 1px solid rgba(255, 255, 255, 0.4);
+                border-radius: 10px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+                transition: background-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
+            }
+            #calculate-tax:hover {
+                background-color: rgba(255, 255, 255, 0.35);
+                transform: translateY(1px);
+            }
+            #reset-tax {
+                padding: 10px 20px;
+                font-size: 16px;
+                cursor: pointer;
+                background-color: rgba(255, 255, 255, 0.22);
+                color: #0077BE;
+                border: 1px solid rgba(255, 255, 255, 0.35);
+                border-radius: 10px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transition: background-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
+            }
+            #reset-tax:hover {
+                transform: translateY(1px);
+                background-color: rgba(255, 255, 255, 0.32);
+            }
+            #calculate-savings {
+                padding: 15px 30px;
+                font-size: 18px;
+                cursor: pointer;
+                background-color: rgba(255, 255, 255, 0.26);
+                color: #0077BE;
+                border: 1px solid rgba(255, 255, 255, 0.4);
+                border-radius: 10px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+                transition: background-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
+            }
+            #calculate-savings:hover {
+                background-color: rgba(255, 255, 255, 0.35);
+                transform: translateY(1px);
+            }
+            #reset-savings {
+                padding: 10px 20px;
+                font-size: 16px;
+                cursor: pointer;
+                background-color: rgba(255, 255, 255, 0.22);
+                color: #0077BE;
+                border: 1px solid rgba(255, 255, 255, 0.35);
+                border-radius: 10px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transition: background-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
+            }
+            #reset-savings:hover {
+                transform: translateY(1px);
+                background-color: rgba(255, 255, 255, 0.32);
+            }
+            .theme-wrapper{
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;   
+            } 
+            .switch {    
+                position: relative;
+                display: inline-block;
+                width: 50px;
+                height: 24px;
+            }
+            .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+            .slider {
+                position: absolute;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #ccc;
+                transition: 0.5s;
+                border-radius: 24px;
+            }
+            .slider:before {
+                position: absolute;
+                content: "";
+                height: 20px;
+                width: 20px;
+                left: 2px;
+                bottom: 2px;
+                background-color: white;
+                transition: 0.5s;
+                border-radius: 50%;
+            }
+            /*colors when switched on*/
+            input:checked + .slider {
+                background-color: #007BFF;
+            }
+            input:checked + .slider:before {
+                transform: translateX(26px);
+            }
+            @keyframes goldpulse {
+                    0% { box-shadow: 0 0 5px #ffd700; border-color: #ffd700; }
+                    50% { box-shadow: 0 0 20px #ffea00; border-color: #ffea00; }
+                    100% { box-shadow: 0 0 5px #ffd700; border-color: #ffd700; }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        </style>
+    </head>
+    <body>
+        <div class="background-circles">
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+        <div class="drip-blobs">
+            <div class="blob"></div>
+            <div class="blob"></div>
+            <div class="blob"></div>
+            <div class="blob"></div>
+        </div>
+        <div class="morph-shape">
+            <span>X</span>
+            <span>O</span>
+            <span>#</span>
+            <span>X</span>
+            <span>O</span>
+            <span>#</span>
+        </div>
+        <div class="theme-wrapper">
+            <label class="switch">
+                <input type="checkbox" id="theme-checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="container">
+            <div class="category-tabs">
+                <button class="category-tab active" data-tab="summary">Pay Summary</button>
+                <button class="category-tab" data-tab="tax">Tax Info</button>
+                <button class="category-tab" data-tab="savings">Savings Plan</button>
+                <button class="category-tab" data-tab="settings">Settings</button>
+            </div>
+            <h1>salary calculator</h1>
+            <div class="stats-grid active" data-stats="summary">
+                <div class="stat-card">
+                    <div class="stat-label">Gross pay</div>
+                    <div class="stat-value" id="gross-value">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tax amount</div>
+                    <div class="stat-value" id="tax-value">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Take-home</div>
+                    <div class="stat-value" id="net-value">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Monthly net</div>
+                    <div class="stat-value" id="monthly-value">$0.00</div>
+                </div>
+            </div>
+            <div class="stats-grid" data-stats="tax">
+                <div class="stat-card">
+                    <div class="stat-label">Gross earnings</div>
+                    <div class="stat-value" id="gross-tax">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tax rate</div>
+                    <div class="stat-value" id="tax-rate-display">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tax amount</div>
+                    <div class="stat-value" id="tax-amount">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Net after tax</div>
+                    <div class="stat-value" id="net-after-tax">$0.00</div>
+                </div>
+            </div>
+            <div class="stats-grid" data-stats="savings">
+                <div class="stat-card">
+                    <div class="stat-label">Monthly savings</div>
+                    <div class="stat-value" id="monthly-savings">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Savings goal</div>
+                    <div class="stat-value" id="savings-goal-display">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Time to goal</div>
+                    <div class="stat-value" id="time-to-goal">0 months</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Progress</div>
+                    <div class="stat-value" id="progress">0%</div>
+                </div>
+            </div>
+            <div class="calculator-pane active" data-pane="summary">
+                <div class="calculator-row">
+                    <input type="number" id="hourly-rate" placeholder="hourly rate">
+                    <input type="number" id="hours-worked" placeholder="hours per week">
+                </div>
+                <div class="calculator-row">
+                    <input type="number" id="overtime-hours" placeholder="overtime hours">
+                    <input type="number" id="bonus-amount" placeholder="bonus amount">
+                </div>
+                <div class="calculator-row full-width">
+                    <input type="number" id="tax-rate" placeholder="tax rate (%)">
+                </div>
+                <div class="calculator-row calculator-actions">
+                    <button id="magic-Button">make magic happen</button>
+                    <button id="reset-Button">reset</button>
+                </div>
+            </div>
+            <div class="calculator-pane" data-pane="tax">
+                <div class="calculator-row">
+                    <input type="number" id="hourly-rate-tax" placeholder="hourly rate">
+                    <input type="number" id="hours-worked-tax" placeholder="hours per week">
+                </div>
+                <div class="calculator-row">
+                    <input type="number" id="overtime-hours-tax" placeholder="overtime hours">
+                    <input type="number" id="bonus-amount-tax" placeholder="bonus amount">
+                </div>
+                <div class="calculator-row full-width">
+                    <input type="number" id="tax-rate-tax" placeholder="tax rate (%)">
+                </div>
+                <div class="calculator-row calculator-actions">
+                    <button id="calculate-tax">calculate tax</button>
+                    <button id="reset-tax">reset</button>
+                </div>
+            </div>
+            <div class="calculator-pane" data-pane="savings">
+                <div class="calculator-row">
+                    <input type="number" id="monthly-income" placeholder="monthly net income">
+                    <input type="number" id="savings-percentage" placeholder="savings %">
+                </div>
+                <div class="calculator-row">
+                    <input type="number" id="savings-goal" placeholder="savings goal">
+                    <input type="number" id="timeframe-months" placeholder="months to goal">
+                </div>
+                <div class="calculator-row calculator-actions">
+                    <button id="calculate-savings">plan savings</button>
+                    <button id="reset-savings">reset</button>
+                </div>
+            </div>
+            <div class="calculator-pane" data-pane="settings">
+                <p>Settings panel - toggle theme above.</p>
+            </div>
+            <p id="message">Welcome to JUSTINE'S salary calculator!</p>
+            <div class="info-section active" data-tab="summary">
+                <h2>How it works</h2>
+                <p>Enter your hourly rate, weekly hours, overtime and bonus amounts. The calculator shows your gross pay, tax, take-home pay, and monthly estimate.</p>
+                <p class="category-note">Weekly pay is used as the base calculation. Monthly values are calculated from weekly totals.</p>
+            </div>
+            <div class="info-section" data-tab="tax">
+                <h2>Tax breakdown</h2>
+                <p>Calculate your tax based on gross earnings and tax rate. See the breakdown of tax amount and net pay after taxes.</p>
+                <p class="category-note">Use this to understand how taxes affect your take-home pay.</p>
+            </div>
+            <div class="info-section" data-tab="savings">
+                <h2>Savings plan</h2>
+                <p>Plan your savings by entering monthly income, desired savings percentage, goal amount, and timeframe. See your monthly savings and progress.</p>
+                <p class="category-note">Aim for at least 10-20% savings to build financial security.</p>
+            </div>
+            <div class="info-section" data-tab="settings">
+                <h2>App settings</h2>
+                <p>Toggle dark mode to switch the appearance and watch the background animate. Your calculator results are kept in the list below.</p>
+                <p class="category-note">No external data is stored; all results stay in the page while it is open.</p>
+            </div>
+            <div class="results-history">
+                <h2>Recent results</h2>
+                <ul id="history-list">
+                    <li>No calculations yet.</li>
+                </ul>
+            </div>
+        </div>
+        <script>
+            const button = document.getElementById("magic-Button");
+            const resetButton = document.getElementById("reset-Button");
+            const calculateTax = document.getElementById("calculate-tax");
+            const resetTax = document.getElementById("reset-tax");
+            const calculateSavings = document.getElementById("calculate-savings");
+            const resetSavings = document.getElementById("reset-savings");
+            const message = document.getElementById("message");
+            const hourlyRate = document.getElementById("hourly-rate");
+            const hoursWorked = document.getElementById("hours-worked");
+            const overtimeHours = document.getElementById("overtime-hours");
+            const bonusAmount = document.getElementById("bonus-amount");
+            const taxRate = document.getElementById("tax-rate");
+            const hourlyRateTax = document.getElementById("hourly-rate-tax");
+            const hoursWorkedTax = document.getElementById("hours-worked-tax");
+            const overtimeHoursTax = document.getElementById("overtime-hours-tax");
+            const bonusAmountTax = document.getElementById("bonus-amount-tax");
+            const taxRateTax = document.getElementById("tax-rate-tax");
+            const monthlyIncome = document.getElementById("monthly-income");
+            const savingsPercentage = document.getElementById("savings-percentage");
+            const savingsGoal = document.getElementById("savings-goal");
+            const timeframeMonths = document.getElementById("timeframe-months");
+            const themeToggle = document.getElementById("theme-checkbox");
+            const container = document.querySelector(".container");
+            const grossValue = document.getElementById("gross-value");
+            const taxValue = document.getElementById("tax-value");
+            const netValue = document.getElementById("net-value");
+            const monthlyValue = document.getElementById("monthly-value");
+            const grossTax = document.getElementById("gross-tax");
+            const taxRateDisplay = document.getElementById("tax-rate-display");
+            const taxAmount = document.getElementById("tax-amount");
+            const netAfterTax = document.getElementById("net-after-tax");
+            const monthlySavings = document.getElementById("monthly-savings");
+            const savingsGoalDisplay = document.getElementById("savings-goal-display");
+            const timeToGoal = document.getElementById("time-to-goal");
+            const progress = document.getElementById("progress");
+            const historyList = document.getElementById("history-list");
+            const tabs = document.querySelectorAll(".category-tab");
+            const sections = document.querySelectorAll(".info-section");
+            const panes = document.querySelectorAll(".calculator-pane");
+            const stats = document.querySelectorAll(".stats-grid");
+            let historyRecords = [];
+
+            tabs.forEach(tab => {
+                tab.addEventListener("click", function() {
+                    tabs.forEach(t => t.classList.remove("active"));
+                    this.classList.add("active");
+                    const targetTab = this.dataset.tab;
+                    sections.forEach(section => {
+                        section.classList.toggle("active", section.dataset.tab === targetTab);
+                    });
+                    panes.forEach(pane => {
+                        pane.classList.toggle("active", pane.dataset.pane === targetTab);
+                    });
+                    stats.forEach(stat => {
+                        stat.classList.toggle("active", stat.dataset.stats === targetTab);
+                    });
+                });
+            });
+
+            themeToggle.addEventListener("change", function() {
+                container.classList.toggle("dark-mode");
+                document.body.classList.toggle("dark-mode");
+            });
+
+            button.addEventListener("click", function() {
+                const rate = parseFloat(hourlyRate.value) || 0;
+                const hours = parseFloat(hoursWorked.value) || 0;
+                const overtime = parseFloat(overtimeHours.value) || 0;
+                const bonus = parseFloat(bonusAmount.value) || 0;
+                const taxPercent = parseFloat(taxRate.value) || 0;
+
+                const overtimePay = overtime * rate * 1.5;
+                const grossPay = (rate * hours) + overtimePay + bonus;
+                const tax = (grossPay * taxPercent) / 100;
+                const netPay = grossPay - tax;
+                const monthlyNet = netPay * 4.33;
+
+                if (grossPay <= 0) {
+                    message.textContent = "Enter valid numbers to calculate.";
+                    message.style.color = "#ffcc00";
+                    return;
+                }
+
+                grossValue.textContent = `$${grossPay.toFixed(2)}`;
+                taxValue.textContent = `$${tax.toFixed(2)}`;
+                netValue.textContent = `$${netPay.toFixed(2)}`;
+                monthlyValue.textContent = `$${monthlyNet.toFixed(2)}`;
+
+                message.style.opacity = "0";
+                message.style.transform = "translateY(10px)";
+                setTimeout(function() {
+                    message.textContent = `Gross: $${grossPay.toFixed(2)} | Net: $${netPay.toFixed(2)} | Monthly: $${monthlyNet.toFixed(2)}`;
+                    message.style.color = "#ffd700";
+                    message.style.fontSize = "20px";
+                    message.style.opacity = "1";
+                    message.style.transform = "translateY(0)";
+                }, 100);
+
+                historyRecords.unshift({
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    gross: grossPay.toFixed(2),
+                    net: netPay.toFixed(2),
+                    monthly: monthlyNet.toFixed(2)
+                });
+                if (historyRecords.length > 5) {
+                    historyRecords.pop();
+                }
+                renderHistory();
+            });
+
+            resetButton.addEventListener("click", function() {
+                hourlyRate.value = "";
+                hoursWorked.value = "";
+                overtimeHours.value = "";
+                bonusAmount.value = "";
+                taxRate.value = "";
+                grossValue.textContent = "$0.00";
+                taxValue.textContent = "$0.00";
+                netValue.textContent = "$0.00";
+                monthlyValue.textContent = "$0.00";
+                message.textContent = "Calculator reset.";
+                message.style.color = container.classList.contains("dark-mode") ? "#ffd700" : "#2a2a3e";
+                message.style.fontSize = "24px";
+            });
+
+            function renderHistory() {
+                if (!historyRecords.length) {
+                    historyList.innerHTML = '<li>No calculations yet.</li>';
+                    return;
+                }
+                historyList.innerHTML = historyRecords.map(record => {
+                    return `<li><strong>${record.time}</strong> — gross $${record.gross}, net $${record.net}, monthly $${record.monthly}</li>`;
+                }).join('');
+            }
+
+            calculateTax.addEventListener("click", function() {
+                const rate = parseFloat(hourlyRateTax.value) || 0;
+                const hours = parseFloat(hoursWorkedTax.value) || 0;
+                const overtime = parseFloat(overtimeHoursTax.value) || 0;
+                const bonus = parseFloat(bonusAmountTax.value) || 0;
+                const taxPercent = parseFloat(taxRateTax.value) || 0;
+
+                const overtimePay = overtime * rate * 1.5;
+                const grossPay = (rate * hours) + overtimePay + bonus;
+                const tax = (grossPay * taxPercent) / 100;
+                const netPay = grossPay - tax;
+
+                if (grossPay <= 0) {
+                    message.textContent = "Enter valid numbers to calculate tax.";
+                    message.style.color = "#ffcc00";
+                    return;
+                }
+
+                grossTax.textContent = `$${grossPay.toFixed(2)}`;
+                taxRateDisplay.textContent = `${taxPercent}%`;
+                taxAmount.textContent = `$${tax.toFixed(2)}`;
+                netAfterTax.textContent = `$${netPay.toFixed(2)}`;
+
+                message.style.opacity = "0";
+                message.style.transform = "translateY(10px)";
+                setTimeout(function() {
+                    message.textContent = `Tax calculation: Gross $${grossPay.toFixed(2)}, Tax $${tax.toFixed(2)}, Net $${netPay.toFixed(2)}`;
+                    message.style.color = "#ffd700";
+                    message.style.fontSize = "20px";
+                    message.style.opacity = "1";
+                    message.style.transform = "translateY(0)";
+                }, 100);
+            });
+
+            resetTax.addEventListener("click", function() {
+                hourlyRateTax.value = "";
+                hoursWorkedTax.value = "";
+                overtimeHoursTax.value = "";
+                bonusAmountTax.value = "";
+                taxRateTax.value = "";
+                message.textContent = "Tax calculator reset.";
+                message.style.color = container.classList.contains("dark-mode") ? "#ffd700" : "#2a2a3e";
+                message.style.fontSize = "24px";
+            });
+
+            calculateSavings.addEventListener("click", function() {
+                const income = parseFloat(monthlyIncome.value) || 0;
+                const percent = parseFloat(savingsPercentage.value) || 0;
+                const goal = parseFloat(savingsGoal.value) || 0;
+                const months = parseFloat(timeframeMonths.value) || 0;
+
+                const savings = (income * percent) / 100;
+                const requiredSavings = goal / months;
+                const progressPercent = months > 0 ? (savings / requiredSavings) * 100 : 0;
+
+                if (income <= 0 || percent <= 0) {
+                    message.textContent = "Enter valid income and savings percentage.";
+                    message.style.color = "#ffcc00";
+                    return;
+                }
+
+                monthlySavings.textContent = `$${savings.toFixed(2)}`;
+                savingsGoalDisplay.textContent = `$${goal.toFixed(2)}`;
+                timeToGoal.textContent = months > 0 ? `${months} months` : "N/A";
+                progress.textContent = `${progressPercent.toFixed(1)}%`;
+
+                message.style.opacity = "0";
+                message.style.transform = "translateY(10px)";
+                setTimeout(function() {
+                    message.textContent = `Savings: $${savings.toFixed(2)}/month, Goal: $${goal.toFixed(2)} in ${months} months`;
+                    message.style.color = "#ffd700";
+                    message.style.fontSize = "20px";
+                    message.style.opacity = "1";
+                    message.style.transform = "translateY(0)";
+                }, 100);
+            });
+
+            resetSavings.addEventListener("click", function() {
+                monthlyIncome.value = "";
+                savingsPercentage.value = "";
+                savingsGoal.value = "";
+                timeframeMonths.value = "";
+                message.textContent = "Savings planner reset.";
+                message.style.color = container.classList.contains("dark-mode") ? "#ffd700" : "#2a2a3e";
+                message.style.fontSize = "24px";
+            });
+
+            renderHistory();
+        </script>
+    </body>
+</html>
